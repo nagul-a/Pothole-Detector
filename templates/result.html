@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% block title %}PotholeAI – Result{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+
+    <!-- Result header -->
+    {% if row['pothole'] %}
+    <div class="result-banner pothole-banner rounded-4 p-4 mb-4 text-center text-white">
+      <i class="bi bi-exclamation-triangle-fill display-3 mb-2"></i>
+      <h2 class="fw-bold mb-1">Pothole Detected!</h2>
+      <p class="mb-0 opacity-75">Our AI has identified a pothole in this road image.</p>
+    </div>
+    {% else %}
+    <div class="result-banner normal-banner rounded-4 p-4 mb-4 text-center text-white">
+      <i class="bi bi-check-circle-fill display-3 mb-2"></i>
+      <h2 class="fw-bold mb-1">Road Looks Normal</h2>
+      <p class="mb-0 opacity-75">No pothole detected in this image.</p>
+    </div>
+    {% endif %}
+
+    <div class="row g-4">
+      <!-- Uploaded image -->
+      <div class="col-md-6">
+        <div class="card border-0 shadow rounded-4 h-100">
+          <div class="card-body text-center p-3">
+            <h6 class="fw-semibold text-muted mb-3">
+              <i class="bi bi-image me-1"></i>Uploaded Image
+            </h6>
+            <img src="{{ url_for('uploaded_file', filename=row['filename']) }}"
+                 alt="Uploaded road image"
+                 class="img-fluid rounded-3 result-img" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Prediction details -->
+      <div class="col-md-6">
+        <div class="card border-0 shadow rounded-4 h-100">
+          <div class="card-body p-4">
+            <h6 class="fw-semibold text-muted mb-3">
+              <i class="bi bi-bar-chart-fill me-1"></i>Prediction Details
+            </h6>
+
+            <!-- Confidence bar -->
+            <p class="small text-muted mb-1">Confidence</p>
+            <div class="progress mb-3" style="height:22px;">
+              <div class="progress-bar {% if row['pothole'] %}bg-danger{% else %}bg-success{% endif %} fw-semibold"
+                   role="progressbar"
+                   style="width: {{ row['confidence'] }}%">
+                {{ "%.1f"|format(row['confidence']) }}%
+              </div>
+            </div>
+
+            <!-- Stats -->
+            <ul class="list-group list-group-flush">
+              <li class="list-group-item d-flex justify-content-between px-0">
+                <span class="text-muted">Prediction</span>
+                <span class="badge {% if row['pothole'] %}bg-danger{% else %}bg-success{% endif %} fs-6">
+                  {{ row['label'] }}
+                </span>
+              </li>
+              <li class="list-group-item d-flex justify-content-between px-0">
+                <span class="text-muted">Confidence</span>
+                <strong>{{ "%.2f"|format(row['confidence']) }}%</strong>
+              </li>
+              <li class="list-group-item d-flex justify-content-between px-0">
+                <span class="text-muted">Raw Score</span>
+                <strong>{{ row['raw_score'] }}</strong>
+              </li>
+              <li class="list-group-item d-flex justify-content-between px-0">
+                <span class="text-muted">Date &amp; Time</span>
+                <strong>{{ row['created_at'] }}</strong>
+              </li>
+            </ul>
+
+            <!-- Interpretation -->
+            <div class="alert {% if row['pothole'] %}alert-danger{% else %}alert-success{% endif %} mt-3 mb-0 small">
+              {% if row['pothole'] %}
+              <i class="bi bi-exclamation-circle me-1"></i>
+              <strong>Action recommended:</strong> Report this pothole to local authorities.
+              {% else %}
+              <i class="bi bi-check2 me-1"></i>
+              <strong>Road safe:</strong> No pothole detected. Safe to drive.
+              {% endif %}
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="d-flex gap-3 mt-4 justify-content-center">
+      <a href="{{ url_for('index') }}" class="btn btn-primary rounded-3">
+        <i class="bi bi-upload me-2"></i>Check Another Image
+      </a>
+      <a href="{{ url_for('dashboard') }}" class="btn btn-outline-secondary rounded-3">
+        <i class="bi bi-speedometer2 me-2"></i>Dashboard
+      </a>
+      <a href="{{ url_for('history') }}" class="btn btn-outline-secondary rounded-3">
+        <i class="bi bi-clock-history me-2"></i>History
+      </a>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

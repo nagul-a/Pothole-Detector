@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+{% block title %}PotholeAI – Model Accuracy{% endblock %}
+
+{% block content %}
+<h4 class="fw-bold mb-4">
+  <i class="bi bi-bar-chart-fill text-primary me-2"></i>Model Accuracy & Training Info
+</h4>
+
+<!-- Architecture overview -->
+<div class="card border-0 shadow rounded-4 mb-4">
+  <div class="card-body p-4">
+    <h6 class="fw-semibold mb-3">
+      <i class="bi bi-diagram-3 me-2 text-primary"></i>CNN Architecture
+    </h6>
+    <div class="row g-3">
+      {% set arch = [
+        ("Input Layer",         "224×224×3 RGB image",          "bi-image",          "primary"),
+        ("Conv Block 1",        "2× Conv2D(32) + BN + Pool + Dropout", "bi-grid",    "info"),
+        ("Conv Block 2",        "2× Conv2D(64) + BN + Pool + Dropout", "bi-grid",    "info"),
+        ("Conv Block 3",        "2× Conv2D(128) + BN + Pool + Dropout","bi-grid",    "info"),
+        ("Conv Block 4",        "2× Conv2D(256) + BN + Pool + Dropout","bi-grid",    "info"),
+        ("Global Avg Pooling",  "Spatial → vector",             "bi-funnel",         "warning"),
+        ("Dense(256) + BN",     "ReLU activation",              "bi-layers",         "success"),
+        ("Dropout(0.5)",        "Regularisation",               "bi-droplet",        "secondary"),
+        ("Dense(128)",          "ReLU activation",              "bi-layers",         "success"),
+        ("Output Dense(1)",     "Sigmoid → pothole probability","bi-check2-square",  "danger"),
+      ] %}
+      {% for name, desc, icon, color in arch %}
+      <div class="col-md-6 col-xl-4">
+        <div class="d-flex align-items-start gap-2 p-2 rounded-3 bg-light">
+          <div class="text-{{ color }} mt-1"><i class="bi {{ icon }} fs-5"></i></div>
+          <div>
+            <p class="fw-semibold small mb-0">{{ name }}</p>
+            <p class="text-muted x-small mb-0">{{ desc }}</p>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+<!-- Metrics -->
+{% if metrics %}
+<div class="row g-4 mb-4">
+  {% set metric_cards = [
+    ("Accuracy",  metrics.get('accuracy',  0), "bi-bullseye",          "success"),
+    ("Precision", metrics.get('precision', 0), "bi-crosshair",         "primary"),
+    ("Recall",    metrics.get('recall',    0), "bi-arrow-repeat",      "info"),
+    ("F1 Score",  metrics.get('f1_score',  0), "bi-star-fill",         "warning"),
+  ] %}
+  {% for title, val, icon, color in metric_cards %}
+  <div class="col-6 col-md-3">
+    <div class="card border-0 shadow rounded-4 text-center p-3">
+      <i class="bi {{ icon }} fs-2 text-{{ color }} mb-2"></i>
+      <h3 class="fw-bold mb-0">{{ "%.1f"|format(val * 100) }}%</h3>
+      <p class="text-muted small mb-0">{{ title }}</p>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% else %}
+<div class="alert alert-warning rounded-4">
+  <i class="bi bi-exclamation-circle me-2"></i>
+  Model metrics not found. Run <code>python train.py</code> to train the model first.
+</div>
+{% endif %}
+
+<!-- Training curves -->
+{% if curve_exists %}
+<div class="card border-0 shadow rounded-4 mb-4">
+  <div class="card-body p-4">
+    <h6 class="fw-semibold mb-3">
+      <i class="bi bi-graph-up me-2 text-primary"></i>Training Curves
+    </h6>
+    <img src="{{ url_for('training_file', filename='training_curves.png') }}"
+         class="img-fluid rounded-3" alt="Training curves" />
+  </div>
+</div>
+{% endif %}
+
+<!-- Confusion matrix -->
+{% if cm_exists %}
+<div class="card border-0 shadow rounded-4 mb-4">
+  <div class="card-body p-4">
+    <h6 class="fw-semibold mb-3">
+      <i class="bi bi-grid-3x3 me-2 text-primary"></i>Confusion Matrix
+    </h6>
+    <div class="text-center">
+      <img src="{{ url_for('training_file', filename='confusion_matrix.png') }}"
+           class="img-fluid rounded-3" style="max-width:480px;" alt="Confusion matrix" />
+    </div>
+  </div>
+</div>
+{% endif %}
+
+<!-- Training config -->
+<div class="card border-0 shadow rounded-4">
+  <div class="card-body p-4">
+    <h6 class="fw-semibold mb-3">
+      <i class="bi bi-sliders me-2 text-primary"></i>Training Configuration
+    </h6>
+    <div class="row g-3">
+      {% set cfg = [
+        ("Input Size",       "224 × 224 pixels"),
+        ("Batch Size",       "32"),
+        ("Epochs",           "Up to 30 (EarlyStopping)"),
+        ("Optimizer",        "Adam (lr=0.001)"),
+        ("Loss Function",    "Binary Crossentropy"),
+        ("Augmentation",     "Flip, Rotate, Zoom, Brightness, Contrast"),
+        ("Regularisation",   "BatchNorm + Dropout"),
+        ("LR Scheduler",     "ReduceLROnPlateau (factor=0.5, patience=3)"),
+      ] %}
+      {% for key, val in cfg %}
+      <div class="col-md-6">
+        <div class="d-flex justify-content-between border-bottom py-2">
+          <span class="text-muted small">{{ key }}</span>
+          <span class="small fw-semibold">{{ val }}</span>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

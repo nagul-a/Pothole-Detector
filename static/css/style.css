@@ -1,0 +1,140 @@
+/* ── Global ──────────────────────────────────────────────────────────────── */
+:root {
+  --primary-gradient: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  --card-radius: 1rem;
+}
+
+body {
+  background-color: #f8f9fc;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+main { flex: 1; }
+
+/* ── Navbar ──────────────────────────────────────────────────────────────── */
+.navbar { background: var(--primary-gradient) !important; }
+
+.navbar-brand {
+  font-size: 1.3rem;
+  letter-spacing: -0.3px;
+}
+
+.nav-link { border-radius: 0.4rem; transition: background 0.15s; }
+.nav-link:hover, .nav-link.active { background: rgba(255,255,255,0.12) !important; }
+
+/* ── Hero section ────────────────────────────────────────────────────────── */
+.hero-section {
+  background: var(--primary-gradient);
+  padding: 3rem 2rem;
+}
+
+.hero-icon i { filter: drop-shadow(0 4px 12px rgba(255,193,7,0.5)); }
+
+/* ── Cards ───────────────────────────────────────────────────────────────── */
+.card {
+  border-radius: var(--card-radius) !important;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(0,0,0,0.12) !important; }
+
+/* ── Drop zone ───────────────────────────────────────────────────────────── */
+.drop-zone {
+  border: 2px dashed #adb5bd;
+  border-radius: 0.75rem;
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+  background: #f8f9fc;
+  min-height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+
+.drop-zone:hover, .drop-zone.drag-over {
+  border-color: #0d6efd;
+  background: #eef4ff;
+}
+
+.img-preview {
+  max-width: 100%;
+  max-height: 240px;
+  object-fit: cover;
+  border-radius: 0.5rem;
+}
+
+/* ── Step badge ──────────────────────────────────────────────────────────── */
+.step-badge {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.875rem;
+  flex-shrink: 0;
+}
+
+/* ── Result banners ──────────────────────────────────────────────────────── */
+.result-banner { position: relative; overflow: hidden; }
+
+.pothole-banner {
+  background: linear-gradient(135deg, #dc3545, #c82333);
+  box-shadow: 0 8px 32px rgba(220,53,69,0.35);
+}
+
+.normal-banner {
+  background: linear-gradient(135deg, #198754, #157347);
+  box-shadow: 0 8px 32px rgba(25,135,84,0.35);
+}
+
+.result-img {
+  max-width: 100%;
+  max-height: 320px;
+  object-fit: cover;
+  width: 100%;
+}
+
+/* ── Thumbnail ───────────────────────────────────────────────────────────── */
+.thumb {
+  width: 56px;
+  height: 44px;
+  object-fit: cover;
+}
+
+/* ── Stat card icons ─────────────────────────────────────────────────────── */
+.stat-icon {
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* ── Footer ──────────────────────────────────────────────────────────────── */
+.footer {
+  background: var(--primary-gradient) !important;
+  font-size: 0.8rem;
+}
+
+/* ── Misc ────────────────────────────────────────────────────────────────── */
+.x-small { font-size: 0.75rem; }
+
+.progress { border-radius: 50px; background: #e9ecef; }
+.progress-bar { border-radius: 50px; }
+
+code { background: #f1f3f5; padding: 2px 6px; border-radius: 4px; font-size: 0.85em; }
+
+/* ── Responsive tweaks ───────────────────────────────────────────────────── */
+@media (max-width: 576px) {
+  .hero-section { padding: 2rem 1rem; }
+  .display-5 { font-size: 1.8rem; }
+}

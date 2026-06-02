@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+dist/
+build/
+
+# Virtual environment
+venv/
+env/
+
+# Dataset (too large for git)
+dataset/
+
+# Trained model (too large for git)
+models/*.keras
+models/*.h5
+
+# Uploaded images
+uploads/
+
+# Database
+*.db
+
+# Training outputs
+training/*.png
+training/*.json
+
+# Environment variables
+.env
+
+# VS Code
+.vscode/
+
+# Windows
+Thumbs.db
+desktop.ini
